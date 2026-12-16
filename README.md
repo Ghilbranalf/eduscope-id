@@ -1,8 +1,9 @@
-# Dashboard Persebaran Sekolah Indonesia (2024/2025)
+# EduScope ID — Dashboard Persebaran Sekolah Indonesia (2024/2025)
 
 > Dashboard interaktif yang memvisualisasikan sebaran jumlah sekolah (SD, SMP, SMA, SMK), guru, dan murid di 38 provinsi Indonesia menggunakan data resmi Badan Pusat Statistik (BPS) tahun ajaran 2024/2025.
 
-🌐 Demo: https://nama-kelompok.vercel.app *(ganti dengan URL Vercel setelah deploy)*
+🌐 Demo: https://eduscope-id.vercel.app *(akan aktif setelah deploy Vercel)*
+📦 Repository: https://github.com/Ghilbranalf/eduscope-id
 
 ## Isi Dashboard
 - Chart 1: Bar Chart (Stacked) — Perbandingan jumlah sekolah per provinsi berdasarkan jenjang (SD, SMP, SMA, SMK) atau status (Negeri vs Swasta)

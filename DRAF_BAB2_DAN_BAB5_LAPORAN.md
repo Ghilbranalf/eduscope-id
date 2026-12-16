@@ -46,11 +46,11 @@ Dataset akhir terdiri dari **38 baris data** yang mewakili seluruh **38 provinsi
 Dashboard ini di-deploy secara publik menggunakan **Vercel** (`vercel.com`) dengan arsitektur **Frontend Static** (HTML, CSS, Vanilla JavaScript, dan Chart.js melalui CDN). Vercel dipilih karena terintegrasi langsung dengan GitHub (*continuous deployment*), menyediakan sertifikat HTTPS otomatis, mendukung akses cepat dari perangkat laptop maupun smartphone, dan menyediakan paket gratis (*free tier*).
 
 ### 5.2 Langkah-Langkah Deployment
-1. **Inisialisasi & Publikasi Repository GitHub:** Seluruh source code (`index.html`, `style.css`, `app.js`, `README.md`, serta folder bukti `raw_data/`) dikelola menggunakan Git dan diunggah ke repository **publik** GitHub pada URL `[https://github.com/USERNAME/NAMA-REPO]`.
+1. **Inisialisasi & Publikasi Repository GitHub:** Seluruh source code (`index.html`, `style.css`, `app.js`, `README.md`, `data_pipeline_bps.ipynb`, serta folder bukti `raw_data/`) dikelola menggunakan Git dan diunggah ke repository **publik** GitHub pada URL `https://github.com/Ghilbranalf/eduscope-id`.
 2. **Integrasi ke Vercel:** Login ke dashboard Vercel menggunakan akun GitHub, memilih **Add New Project**, lalu mengimpor repository kelompok.
 3. **Konfigurasi Build Static:** Karena proyek menggunakan static HTML/CSS/JS tanpa framework build step, pengaturan *Framework Preset* dibiarkan `Other` (Root Directory `./`) lalu klik **Deploy**.
 4. **Verifikasi URL Publik:** Setelah proses build selesai, dashboard dapat diakses secara publik melalui URL:
-   - **URL Live Dashboard:** `[https://nama-kelompok.vercel.app]`
+   - **URL Live Dashboard:** `https://eduscope-id.vercel.app` *(sesuaikan jika domain Vercel berbeda)*
    - Setiap kali anggota tim melakukan `git push` ke branch `main` di GitHub, Vercel secara otomatis memperbarui versi live dashboard.
 5. **Pengujian Lintas Perangkat:** URL live diuji langsung melalui browser di laptop dan smartphone untuk memastikan seluruh chart, tooltip interaktif, dan animasi berjalan normal tanpa error (bukan `localhost`).
 
@@ -68,4 +68,4 @@ Dashboard ini di-deploy secara publik menggunakan **Vercel** (`vercel.com`) deng
 2. **Pengantar Topik & Sumber Data (Bagian Anda):**
    > "Dashboard ini dibangun menggunakan data resmi **Badan Pusat Statistik (BPS)** tahun ajaran 2024/2025 yang bersumber dari Dapodik, mencakup **38 provinsi** untuk jenjang SD, SMP, SMA, dan SMK—dengan total lebih dari 221 ribu sekolah, 3 juta guru, dan 44,5 juta murid."
 3. **Demo Akses Live URL (Bagian Anda):**
-   > "Sesuai ketentuan proyek, dashboard ini sudah kami publikasikan di GitHub dan di-deploy secara online melalui Vercel. Seperti terlihat di address bar browser, saat ini kami mengakses langsung alamat live `https://[nama-kelompok].vercel.app`, bukan localhost, dan juga sudah kami uji responsif di HP. Selanjutnya, penjelasan detail visualisasi, interaktivitas, dan insight data akan dilanjutkan oleh rekan saya..."
+   > "Sesuai ketentuan proyek, dashboard ini sudah kami publikasikan di GitHub (`github.com/Ghilbranalf/eduscope-id`) dan di-deploy secara online melalui Vercel. Seperti terlihat di address bar browser, saat ini kami mengakses langsung alamat live `https://eduscope-id.vercel.app`, bukan localhost, dan juga sudah kami uji responsif di HP. Selanjutnya, penjelasan detail visualisasi, interaktivitas, dan insight data akan dilanjutkan oleh rekan saya..."
