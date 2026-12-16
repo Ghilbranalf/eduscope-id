@@ -1,19 +1,14 @@
-// ============================================================================
-// DATASET RESMI PERSEBARAN SEKOLAH INDONESIA (BPS — TAHUN AJARAN 2024/2025)
-// Disiapkan oleh: Ghilbran Alfaries Pryma (Lead, Data & Deployment)
-// Catatan: 38 provinsi nyata (baris agregat "Indonesia" sudah dihapus).
-// ============================================================================
-
+// === AUTO-GENERATED DATA START (DARI data_pipeline_bps.ipynb) ===
 const metadataSumber = {
-  nama: "Jumlah Sekolah, Guru, dan Murid (SD, SMP, SMA, SMK) di Bawah Kemendikbudristek Menurut Provinsi, 2024/2025",
-  instansi: "Badan Pusat Statistik (BPS) — bersumber dari Dapodik",
-  tahunAjaran: "2024/2025",
-  jumlahBaris: 38,
-  urls: {
-    sd: "https://www.bps.go.id/id/statistics-table/3/VWtKTmFFbDZaSFJWWVhOYU16WmhaRzlCYlM5Wlp6MDkjMyMwMDAw/jumlah-satuan-pendidikan--kepala-sekolah-dan-pendidik--serta-peserta-didik-sekolah-dasar--sd--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-provinsi.html?year=2024",
-    smp: "https://www.bps.go.id/id/statistics-table/3/ZHpkb1ZtcDNZV2RHTlUweVdFZ3JhVkl3Ym1ScVp6MDkjMyMwMDAw/jumlah-satuan-pendidikan--kepala-sekolah-dan-guru--serta-peserta-didik-sekolah-menengah-pertama--smp--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-provinsi.html?year=2024",
-    sma: "https://www.bps.go.id/id/statistics-table/3/YTFsRmNubEhOWE5ZTUZsdWVHOHhMMFpPWm5VMFp6MDkjMyMwMDAw/jumlah-satuan-pendidikan--kepala-sekolah-dan-guru--serta-peserta-didik-sekolah-menengah-atas--sma--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-provinsi.html?year=2024",
-    smk: "https://www.bps.go.id/id/statistics-table/3/TVU5MFYwMVlaMFJ4ZW5obWJGZHNVMjFpVUhoMlp6MDkjMyMwMDAw/jumlah-satuan-pendidikan--kepala-sekolah-dan-guru--serta-peserta-didik-sekolah-menengah-kejuruan--smk--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-provinsi.html?year=2024"
+  "nama": "Jumlah Sekolah, Guru, dan Murid (SD, SMP, SMA, SMK) di Bawah Kemendikbudristek Menurut Provinsi, 2024/2025",
+  "instansi": "Badan Pusat Statistik (BPS) — bersumber dari Dapodik",
+  "tahunAjaran": "2024/2025",
+  "jumlahBaris": 38,
+  "urls": {
+    "sd": "https://www.bps.go.id/id/statistics-table/3/VWtKTmFFbDZaSFJWWVhOYU16WmhaRzlCYlM5Wlp6MDkjMyMwMDAw/jumlah-satuan-pendidikan--kepala-sekolah-dan-pendidik--serta-peserta-didik-sekolah-dasar--sd--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-provinsi.html?year=2024",
+    "smp": "https://www.bps.go.id/id/statistics-table/3/ZHpkb1ZtcDNZV2RHTlUweVdFZ3JhVkl3Ym1ScVp6MDkjMyMwMDAw/jumlah-satuan-pendidikan--kepala-sekolah-dan-guru--serta-peserta-didik-sekolah-menengah-pertama--smp--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-provinsi.html?year=2024",
+    "sma": "https://www.bps.go.id/id/statistics-table/3/YTFsRmNubEhOWE5ZTUZsdWVHOHhMMFpPWm5VMFp6MDkjMyMwMDAw/jumlah-satuan-pendidikan--kepala-sekolah-dan-guru--serta-peserta-didik-sekolah-menengah-atas--sma--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-provinsi.html?year=2024",
+    "smk": "https://www.bps.go.id/id/statistics-table/3/TVU5MFYwMVlaMFJ4ZW5obWJGZHNVMjFpVUhoMlp6MDkjMyMwMDAw/jumlah-satuan-pendidikan--kepala-sekolah-dan-guru--serta-peserta-didik-sekolah-menengah-kejuruan--smk--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-provinsi.html?year=2024"
   }
 };
 
@@ -58,20 +53,23 @@ const dataSekolah = [
   { wilayah: "Papua Pegunungan", pulau: "Maluku & Papua", sd: 678, smp: 208, sma: 68, smk: 22, totalSekolah: 976, negeri: 734, swasta: 242, guru: 7831, murid: 211599, detail: { sd: { negeri: 518, swasta: 160, guru: 4576, murid: 146769 }, smp: { negeri: 157, swasta: 51, guru: 2093, murid: 45176 }, sma: { negeri: 47, swasta: 21, guru: 887, murid: 14893 }, smk: { negeri: 12, swasta: 10, guru: 275, murid: 4761 } } }
 ];
 
-// Verifikasi singkat di console bahwa data sudah termuat
-console.log(`Dataset siap digunakan: ${dataSekolah.length} provinsi (${metadataSumber.tahunAjaran})`);
+console.log(`Dataset BPS 2024/2025 termuat: ${dataSekolah.length} provinsi`);
+// === AUTO-GENERATED DATA END ===
 
 // ============================================================================
 // BAGIAN CHART & INTERAKTIVITAS (UNTUK DIISI OLEH TIM VISUALISASI: EGI & NATA)
+// Kode di bawah penanda AUTO-GENERATED DATA END aman dan TIDAK akan tertimpa
+// saat data_pipeline_bps.ipynb dijalankan ulang.
+//
 // Contoh akses data:
 //   const labels = dataSekolah.map(d => d.wilayah);
 //   const dataSD = dataSekolah.map(d => d.sd);
-//   const dataNegeri = dataSekolah.reduce((sum, d) => sum + d.negeri, 0);
-//   const dataScatter = dataSekolah.map(d => ({ x: d.totalSekolah, y: d.murid, wilayah: d.wilayah }));
+//   const totalNegeri = dataSekolah.reduce((sum, d) => sum + d.negeri, 0);
+//   const scatterPoints = dataSekolah.map(d => ({ x: d.totalSekolah, y: d.murid, wilayah: d.wilayah }));
 // ============================================================================
 
 // TODO (Chart 1 - Bar Chart): Perbandingan jumlah sekolah per provinsi (sd, smp, sma, smk)
 
 // TODO (Chart 2 - Pie/Doughnut Chart): Proporsi sekolah Negeri vs Swasta (negeri, swasta)
 
-// TODO (Chart 3 - Scatter Plot): Hubungan jumlah sekolah (totalSekolah) vs jumlah murid/guru (murid, guru)
+// TODO (Chart 3 - Scatter Plot): Hubungan jumlah sekolah (totalSekolah) vs murid/guru (murid, guru)
