@@ -755,7 +755,6 @@ console.log(`Dataset BPS 2024/2025 termuat: ${dataSekolah.length} provinsi`);
 // TODO (Chart 1 - Bar Chart): Perbandingan jumlah sekolah per provinsi (sd, smp, sma, smk)
 
 // TODO (Chart 2 - Pie/Doughnut Chart): Proporsi sekolah Negeri vs Swasta (negeri, swasta)
-// TODO (Chart 3 - Scatter Plot): Hubungan jumlah sekolah (totalSekolah) vs murid/guru (murid, guru)
 // ---------- Pengaturan bersama ----------
 const WARNA = {
   sd: "#1d4ed8",
@@ -890,3 +889,4 @@ function initChart2(data = dataSekolah) {
 
 initChart1();
 initChart2();
+// TODO (Chart 3 - Scatter Plot): Hubungan jumlah sekolah (totalSekolah) vs murid/guru (murid, guru)
