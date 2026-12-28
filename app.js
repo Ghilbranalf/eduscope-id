@@ -775,6 +775,20 @@ Chart.defaults.font.family =
   'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 Chart.defaults.plugins.tooltip.backgroundColor = WARNA.tooltip;
 
+// Konfigurasi animasi entrance Chart.js (Tim Animasi: Rendi)
+const prefersReducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+Chart.defaults.animation = prefersReducedMotion()
+  ? false
+  : {
+      duration: 900,
+      easing: "easeOutQuart",
+    };
+Chart.defaults.transitions.active.animation.duration = prefersReducedMotion()
+  ? 0
+  : 180;
+
 const formatAngka = (n) => n.toLocaleString("id-ID");
 const formatPersen = (n, total) =>
   (total ? (n / total) * 100 : 0).toLocaleString("id-ID", {
@@ -891,8 +905,71 @@ initChart1();
 initChart2();
 // TODO (Chart 3 - Scatter Plot): Hubungan jumlah sekolah (totalSekolah) vs murid/guru (murid, guru)
 
-// ---------- KPI Ringkasan (Tim UI/Layout: Rendi) ----------
-function renderKPI(data = dataSekolah) {
+// ---------- KPI Ringkasan & Animasi Count-Up (Tim UI/Animasi: Rendi) ----------
+function animateCount(
+  el,
+  targetValue,
+  { duration = 2000, delay = 0, suffix = "" } = {}
+) {
+  if (!el) return;
+
+  if (el._delayTimer) {
+    clearTimeout(el._delayTimer);
+    el._delayTimer = null;
+  }
+
+  if (el._rafId) {
+    cancelAnimationFrame(el._rafId);
+    el._rafId = null;
+  }
+
+  const isInitial = typeof el._currentValue !== "number";
+  const startValue = isInitial ? 0 : el._currentValue;
+  const effectiveDelay = isInitial ? delay : 0;
+
+  if (prefersReducedMotion() || duration <= 0 || startValue === targetValue) {
+    el._currentValue = targetValue;
+    el.textContent = `${formatAngka(targetValue)}${suffix}`;
+    return;
+  }
+
+  if (effectiveDelay > 0) {
+    el.textContent = `${formatAngka(startValue)}${suffix}`;
+  }
+
+  function runAnimation() {
+    el._delayTimer = null;
+    const startTime = performance.now();
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 2); // easeOutQuad
+      const current = Math.round(startValue + (targetValue - startValue) * eased);
+
+      el._currentValue = current;
+      el.textContent = `${formatAngka(current)}${suffix}`;
+
+      if (progress < 1) {
+        el._rafId = requestAnimationFrame(step);
+      } else {
+        el._currentValue = targetValue;
+        el.textContent = `${formatAngka(targetValue)}${suffix}`;
+        el._rafId = null;
+      }
+    }
+
+    el._rafId = requestAnimationFrame(step);
+  }
+
+  if (effectiveDelay > 0) {
+    el._delayTimer = setTimeout(runAnimation, effectiveDelay);
+  } else {
+    runAnimation();
+  }
+}
+
+function updateKPI(data = dataSekolah) {
   const elTotalSekolah = document.getElementById("kpiTotalSekolah");
   const elSubSekolah = document.getElementById("kpiSubSekolah");
   const elTotalMurid = document.getElementById("kpiTotalMurid");
@@ -907,13 +984,13 @@ function renderKPI(data = dataSekolah) {
   }
 
   if (!Array.isArray(data) || data.length === 0) {
-    elTotalSekolah.textContent = "0";
+    animateCount(elTotalSekolah, 0, { duration: 0 });
     if (elSubSekolah) elSubSekolah.textContent = "Tidak ada data provinsi terpilih";
-    elTotalMurid.textContent = "0";
+    animateCount(elTotalMurid, 0, { duration: 0 });
     if (elSubMurid) elSubMurid.textContent = "Pilih wilayah lain untuk melihat data";
-    elTotalGuru.textContent = "0";
+    animateCount(elTotalGuru, 0, { duration: 0 });
     if (elSubGuru) elSubGuru.textContent = "Rasio belum tersedia";
-    elTotalProvinsi.textContent = "0 Provinsi";
+    animateCount(elTotalProvinsi, 0, { duration: 0, suffix: " Provinsi" });
     if (elSubProvinsi) elSubProvinsi.textContent = "0 Wilayah Kepulauan";
     return;
   }
@@ -926,19 +1003,19 @@ function renderKPI(data = dataSekolah) {
   const jumlahPulau = new Set(data.map((d) => d.pulau)).size;
   const rasioMuridGuru = totalGuru > 0 ? totalMurid / totalGuru : 0;
 
-  elTotalSekolah.textContent = formatAngka(totalSekolah);
+  animateCount(elTotalSekolah, totalSekolah, { duration: 2000, delay: 80 });
   if (elSubSekolah) {
     elSubSekolah.textContent =
       `${formatPersen(totalNegeri, totalSekolah)} Negeri · ` +
       `${formatPersen(totalSwasta, totalSekolah)} Swasta`;
   }
 
-  elTotalMurid.textContent = formatAngka(totalMurid);
+  animateCount(elTotalMurid, totalMurid, { duration: 2400, delay: 150 });
   if (elSubMurid) {
     elSubMurid.textContent = "Jenjang SD, SMP, SMA, dan SMK";
   }
 
-  elTotalGuru.textContent = formatAngka(totalGuru);
+  animateCount(elTotalGuru, totalGuru, { duration: 2200, delay: 220 });
   if (elSubGuru) {
     const rasioFmt = rasioMuridGuru.toLocaleString("id-ID", {
       minimumFractionDigits: 1,
@@ -947,10 +1024,14 @@ function renderKPI(data = dataSekolah) {
     elSubGuru.textContent = `Rata-rata ${rasioFmt} murid per guru`;
   }
 
-  elTotalProvinsi.textContent = `${formatAngka(data.length)} Provinsi`;
+  animateCount(elTotalProvinsi, data.length, {
+    duration: 1400,
+    delay: 290,
+    suffix: " Provinsi",
+  });
   if (elSubProvinsi) {
     elSubProvinsi.textContent = `${formatAngka(jumlahPulau)} Wilayah Kepulauan`;
   }
 }
 
-renderKPI();
+updateKPI();
