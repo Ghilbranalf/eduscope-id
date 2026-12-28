@@ -890,3 +890,67 @@ function initChart2(data = dataSekolah) {
 initChart1();
 initChart2();
 // TODO (Chart 3 - Scatter Plot): Hubungan jumlah sekolah (totalSekolah) vs murid/guru (murid, guru)
+
+// ---------- KPI Ringkasan (Tim UI/Layout: Rendi) ----------
+function renderKPI(data = dataSekolah) {
+  const elTotalSekolah = document.getElementById("kpiTotalSekolah");
+  const elSubSekolah = document.getElementById("kpiSubSekolah");
+  const elTotalMurid = document.getElementById("kpiTotalMurid");
+  const elSubMurid = document.getElementById("kpiSubMurid");
+  const elTotalGuru = document.getElementById("kpiTotalGuru");
+  const elSubGuru = document.getElementById("kpiSubGuru");
+  const elTotalProvinsi = document.getElementById("kpiTotalProvinsi");
+  const elSubProvinsi = document.getElementById("kpiSubProvinsi");
+
+  if (!elTotalSekolah || !elTotalMurid || !elTotalGuru || !elTotalProvinsi) {
+    return;
+  }
+
+  if (!Array.isArray(data) || data.length === 0) {
+    elTotalSekolah.textContent = "0";
+    if (elSubSekolah) elSubSekolah.textContent = "Tidak ada data provinsi terpilih";
+    elTotalMurid.textContent = "0";
+    if (elSubMurid) elSubMurid.textContent = "Pilih wilayah lain untuk melihat data";
+    elTotalGuru.textContent = "0";
+    if (elSubGuru) elSubGuru.textContent = "Rasio belum tersedia";
+    elTotalProvinsi.textContent = "0 Provinsi";
+    if (elSubProvinsi) elSubProvinsi.textContent = "0 Wilayah Kepulauan";
+    return;
+  }
+
+  const totalSekolah = data.reduce((sum, d) => sum + d.totalSekolah, 0);
+  const totalNegeri = data.reduce((sum, d) => sum + d.negeri, 0);
+  const totalSwasta = data.reduce((sum, d) => sum + d.swasta, 0);
+  const totalMurid = data.reduce((sum, d) => sum + d.murid, 0);
+  const totalGuru = data.reduce((sum, d) => sum + d.guru, 0);
+  const jumlahPulau = new Set(data.map((d) => d.pulau)).size;
+  const rasioMuridGuru = totalGuru > 0 ? totalMurid / totalGuru : 0;
+
+  elTotalSekolah.textContent = formatAngka(totalSekolah);
+  if (elSubSekolah) {
+    elSubSekolah.textContent =
+      `${formatPersen(totalNegeri, totalSekolah)} Negeri · ` +
+      `${formatPersen(totalSwasta, totalSekolah)} Swasta`;
+  }
+
+  elTotalMurid.textContent = formatAngka(totalMurid);
+  if (elSubMurid) {
+    elSubMurid.textContent = "Jenjang SD, SMP, SMA, dan SMK";
+  }
+
+  elTotalGuru.textContent = formatAngka(totalGuru);
+  if (elSubGuru) {
+    const rasioFmt = rasioMuridGuru.toLocaleString("id-ID", {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    });
+    elSubGuru.textContent = `Rata-rata ${rasioFmt} murid per guru`;
+  }
+
+  elTotalProvinsi.textContent = `${formatAngka(data.length)} Provinsi`;
+  if (elSubProvinsi) {
+    elSubProvinsi.textContent = `${formatAngka(jumlahPulau)} Wilayah Kepulauan`;
+  }
+}
+
+renderKPI();
