@@ -3,56 +3,181 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EduScope ID — Dashboard Persebaran Sekolah Indonesia 2024/2025</title>
+  <title>EduScope ID | Dashboard Persebaran Sekolah Indonesia 2024/2025</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' fill='%230e4ce3' stroke='%23111111' stroke-width='3'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
   <!-- Chart.js CDN (siap digunakan oleh tim visualisasi) -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>EduScope ID — Persebaran Sekolah Indonesia (2024/2025)</h1>
-    <p>Proyek Akhir CAK4XBB3 Visualisasi Data — Data Resmi BPS (38 Provinsi)</p>
+  <a class="skip-link" href="#konten-utama">Loncat ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-group">
+          <span class="brand-badge">EDUSCOPE ID</span>
+          <span class="meta-tag">TA 2024/2025</span>
+        </div>
+
+        <nav class="site-nav" aria-label="Navigasi bagian halaman">
+          <a class="nav-link" href="#ringkasan-kpi">Ringkasan</a>
+          <a class="nav-link" href="#visualisasi">Visualisasi</a>
+          <a class="nav-link" href="#sumber-data">Sumber Data</a>
+        </nav>
+      </div>
+
+      <div class="header-hero">
+        <h1>Persebaran Sekolah Indonesia</h1>
+        <p class="header-desc">
+          Dashboard visualisasi data resmi Badan Pusat Statistik (BPS) untuk satuan pendidikan jenjang SD, SMP, SMA, dan SMK pada seluruh 38 provinsi.
+        </p>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <!-- TODO (Tim UI/Layout & Visualisasi): Tambahkan filter, KPI, dan canvas Chart 1, 2, 3 di sini -->
-    <section class="placeholder">
-      <h2>Dataset Siap Digunakan</h2>
-      <p>
-        Array <code>dataSekolah</code> (38 provinsi, BPS 2024/2025) sudah tersedia di <code>app.js</code>.
-        Silakan tambahkan elemen <code>&lt;canvas&gt;</code> untuk Chart 1, Chart 2, dan Chart 3 di bagian ini.
-      </p>
-    </section>
-    <!-- chart 1 & 2 -->
-    <section class="chart-card">
-      <h2>Jumlah Sekolah per Provinsi</h2>
-      <p class="chart-sub">Menurut jenjang, diurutkan dari total terbanyak. Klik legend untuk menyembunyikan jenjang.</p>
-      <div class="chart-box" id="boxChart1">
-        <canvas id="chart1" role="img" aria-label="Bar chart jumlah sekolah SD, SMP, SMA, dan SMK per provinsi"></canvas>
-      </div>
-    </section>
+  <main id="konten-utama" class="page-main">
+    <div class="container">
+      <!-- Ringkasan KPI (Tim UI/Layout: Rendi) -->
+      <section id="ringkasan-kpi" class="kpi-section" aria-labelledby="judul-kpi">
+        <div class="section-head">
+          <h2 id="judul-kpi" class="section-heading">Ringkasan Nasional</h2>
+          <span class="section-tag">Sumber: BPS / Dapodik</span>
+        </div>
 
-    <section class="chart-card">
-      <h2>Proporsi Sekolah Negeri dan Swasta</h2>
-      <p class="chart-sub" id="subChart2"></p>
-      <div class="chart-box chart-box--doughnut">
-        <canvas id="chart2" role="img" aria-label="Doughnut chart proporsi sekolah negeri dan swasta"></canvas>
-      </div>
-    </section>
+        <div class="kpi-grid">
+          <article class="kpi-card kpi-card--featured">
+            <p class="kpi-label">Total Sekolah</p>
+            <p class="kpi-value" id="kpiTotalSekolah">Memuat...</p>
+            <p class="kpi-sub" id="kpiSubSekolah">Menghitung rincian status sekolah...</p>
+          </article>
+
+          <article class="kpi-card">
+            <p class="kpi-label">Total Murid</p>
+            <p class="kpi-value" id="kpiTotalMurid">Memuat...</p>
+            <p class="kpi-sub" id="kpiSubMurid">Jenjang SD, SMP, SMA, dan SMK</p>
+          </article>
+
+          <article class="kpi-card">
+            <p class="kpi-label">Total Guru &amp; Kepsek</p>
+            <p class="kpi-value" id="kpiTotalGuru">Memuat...</p>
+            <p class="kpi-sub" id="kpiSubGuru">Menghitung rasio murid per guru...</p>
+          </article>
+
+          <article class="kpi-card">
+            <p class="kpi-label">Cakupan Wilayah</p>
+            <p class="kpi-value" id="kpiTotalProvinsi">Memuat...</p>
+            <p class="kpi-sub" id="kpiSubProvinsi">Kelompok wilayah kepulauan</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- TODO (Tim Interaktivitas: Nata): Tambahkan .filter-bar (filter pulau/jenjang) di sini -->
+
+      <!-- Visualisasi Chart (Chart 1 & 2: Egi; Chart 3: Nata) -->
+      <section id="visualisasi" class="charts-section" aria-labelledby="judul-visualisasi">
+        <div class="section-head">
+          <h2 id="judul-visualisasi" class="section-heading">Visualisasi Persebaran</h2>
+          <span class="section-tag">38 Provinsi · 4 Jenjang</span>
+        </div>
+
+        <div class="charts-grid">
+          <!-- chart 1 & 2 -->
+          <article class="chart-card chart-card--wide">
+            <div class="chart-head">
+              <h3>Jumlah Sekolah per Provinsi</h3>
+              <p class="chart-sub">Menurut jenjang, diurutkan dari total terbanyak. Klik legend untuk menyembunyikan jenjang.</p>
+            </div>
+            <div class="chart-box" id="boxChart1">
+              <canvas id="chart1" role="img" aria-label="Bar chart jumlah sekolah SD, SMP, SMA, dan SMK per provinsi"></canvas>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-head">
+              <h3>Proporsi Sekolah Negeri dan Swasta</h3>
+              <p class="chart-sub" id="subChart2"></p>
+            </div>
+            <div class="chart-box chart-box--doughnut">
+              <canvas id="chart2" role="img" aria-label="Doughnut chart proporsi sekolah negeri dan swasta"></canvas>
+            </div>
+          </article>
+
+          <!-- TODO (Tim Visualisasi: Nata): Tambahkan <article class="chart-card"> untuk Chart 3 (Scatter Plot) dengan .chart-box--scatter di sini -->
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer>
-    <h3>Sumber Data Resmi</h3>
-    <p>
-      Badan Pusat Statistik (BPS) — <em>Jumlah Sekolah, Guru, dan Murid (SD, SMP, SMA, SMK) di Bawah Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi Menurut Provinsi, Tahun Ajaran 2024/2025</em> (38 Provinsi):
-    </p>
-    <ul>
-      <li><a href="https://www.bps.go.id/id/statistics-table/3/VWtKTmFFbDZaSFJWWVhOYU16WmhaRzlCYlM5Wlp6MDkjMyMwMDAw/jumlah-satuan-pendidikan--kepala-sekolah-dan-pendidik--serta-peserta-didik-sekolah-dasar--sd--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-provinsi.html?year=2024" target="_blank" rel="noopener noreferrer">BPS — Tabel Statistik SD 2024/2025</a></li>
-      <li><a href="https://www.bps.go.id/id/statistics-table/3/ZHpkb1ZtcDNZV2RHTlUweVdFZ3JhVkl3Ym1ScVp6MDkjMyMwMDAw/jumlah-satuan-pendidikan--kepala-sekolah-dan-guru--serta-peserta-didik-sekolah-menengah-pertama--smp--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-provinsi.html?year=2024" target="_blank" rel="noopener noreferrer">BPS — Tabel Statistik SMP 2024/2025</a></li>
-      <li><a href="https://www.bps.go.id/id/statistics-table/3/YTFsRmNubEhOWE5ZTUZsdWVHOHhMMFpPWm5VMFp6MDkjMyMwMDAw/jumlah-satuan-pendidikan--kepala-sekolah-dan-guru--serta-peserta-didik-sekolah-menengah-atas--sma--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-provinsi.html?year=2024" target="_blank" rel="noopener noreferrer">BPS — Tabel Statistik SMA 2024/2025</a></li>
-      <li><a href="https://www.bps.go.id/id/statistics-table/3/TVU5MFYwMVlaMFJ4ZW5obWJGZHNVMjFpVUhoMlp6MDkjMyMwMDAw/jumlah-satuan-pendidikan--kepala-sekolah-dan-guru--serta-peserta-didik-sekolah-menengah-kejuruan--smk--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-provinsi.html?year=2024" target="_blank" rel="noopener noreferrer">BPS — Tabel Statistik SMK 2024/2025</a></li>
-    </ul>
+  <footer id="sumber-data" class="site-footer">
+    <div class="container">
+      <div class="footer-card">
+        <div class="footer-head">
+          <h2>Sumber Data Resmi</h2>
+          <span class="meta-tag">CAK4XBB3 Visualisasi Data</span>
+        </div>
+        <p class="footer-desc">
+          Badan Pusat Statistik (BPS), <em>Jumlah Sekolah, Guru, dan Murid (SD, SMP, SMA, SMK) di Bawah Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi Menurut Provinsi, Tahun Ajaran 2024/2025</em> (38 Provinsi, bersumber dari Dapodik). Data tidak mencakup madrasah di bawah Kementerian Agama.
+        </p>
+        <ul class="source-list">
+          <li>
+            <a
+              class="source-link"
+              href="https://www.bps.go.id/id/statistics-table/3/VWtKTmFFbDZaSFJWWVhOYU16WmhaRzlCYlM5Wlp6MDkjMyMwMDAw/jumlah-satuan-pendidikan--kepala-sekolah-dan-pendidik--serta-peserta-didik-sekolah-dasar--sd--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-provinsi.html?year=2024"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="source-level">SD</span>
+              <span>BPS: Tabel Statistik SD 2024/2025</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="source-link"
+              href="https://www.bps.go.id/id/statistics-table/3/ZHpkb1ZtcDNZV2RHTlUweVdFZ3JhVkl3Ym1ScVp6MDkjMyMwMDAw/jumlah-satuan-pendidikan--kepala-sekolah-dan-guru--serta-peserta-didik-sekolah-menengah-pertama--smp--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-provinsi.html?year=2024"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="source-level">SMP</span>
+              <span>BPS: Tabel Statistik SMP 2024/2025</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="source-link"
+              href="https://www.bps.go.id/id/statistics-table/3/YTFsRmNubEhOWE5ZTUZsdWVHOHhMMFpPWm5VMFp6MDkjMyMwMDAw/jumlah-satuan-pendidikan--kepala-sekolah-dan-guru--serta-peserta-didik-sekolah-menengah-atas--sma--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-provinsi.html?year=2024"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="source-level">SMA</span>
+              <span>BPS: Tabel Statistik SMA 2024/2025</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="source-link"
+              href="https://www.bps.go.id/id/statistics-table/3/TVU5MFYwMVlaMFJ4ZW5obWJGZHNVMjFpVUhoMlp6MDkjMyMwMDAw/jumlah-satuan-pendidikan--kepala-sekolah-dan-guru--serta-peserta-didik-sekolah-menengah-kejuruan--smk--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-provinsi.html?year=2024"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="source-level">SMK</span>
+              <span>BPS: Tabel Statistik SMK 2024/2025</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
   </footer>
 </body>
 </html>
