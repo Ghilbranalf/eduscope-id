@@ -24,7 +24,23 @@
         Silakan tambahkan elemen <code>&lt;canvas&gt;</code> untuk Chart 1, Chart 2, dan Chart 3 di bagian ini.
       </p>
     </section>
-  </main>
+    <!-- chart 1 & 2 -->
+    <section class="chart-card">
+      <h2>Jumlah Sekolah per Provinsi</h2>
+      <p class="chart-sub">Menurut jenjang, diurutkan dari total terbanyak. Klik legend untuk menyembunyikan jenjang.</p>
+      <div class="chart-box" id="boxChart1">
+        <canvas id="chart1" role="img" aria-label="Bar chart jumlah sekolah SD, SMP, SMA, dan SMK per provinsi"></canvas>
+      </div>
+    </section>
+
+    <section class="chart-card">
+      <h2>Proporsi Sekolah Negeri dan Swasta</h2>
+      <p class="chart-sub" id="subChart2"></p>
+      <div class="chart-box chart-box--doughnut">
+        <canvas id="chart2" role="img" aria-label="Doughnut chart proporsi sekolah negeri dan swasta"></canvas>
+      </div>
+    </section>
+    <!-- - -->
 
   <footer>
     <h3>Sumber Data Resmi</h3>
