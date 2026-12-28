@@ -31,7 +31,7 @@ Buka `index.html` langsung di browser (atau pakai Live Server di VS Code)
 
 ## Anggota
 - Ghilbran Alfaries Pryma (2311102267)
-- Rendi (NIM)
+- Rendi Widya Anggita (2311102278)
 - Egi (NIM)
 - Nata (NIM)
 - Fadhel (NIM)
