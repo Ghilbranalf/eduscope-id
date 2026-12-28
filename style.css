@@ -74,6 +74,7 @@ body {
   color: var(--ink-primary);
   background-color: var(--bg-page);
   overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
 }
 
 a[href],
@@ -193,17 +194,23 @@ input:disabled {
   font-size: var(--text-sm);
   font-weight: 700;
   text-decoration: none;
+  transition: transform 120ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 120ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 120ms cubic-bezier(0.2, 0, 0, 1),
+    color 120ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .nav-link:hover {
   background-color: var(--accent-primary);
   color: var(--ink-on-accent);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink-primary);
 }
 
 .nav-link:active {
   background-color: var(--accent-primary-dark);
   color: var(--ink-on-accent);
-  box-shadow: none;
+  box-shadow: 0 0 0 var(--ink-primary);
   transform: translate(2px, 2px);
 }
 
@@ -276,6 +283,8 @@ input:disabled {
   border: var(--border-w) solid var(--ink-primary);
   border-radius: var(--radius-sharp);
   box-shadow: var(--shadow-card);
+  transition: transform 150ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .kpi-card--featured {
@@ -413,10 +422,15 @@ input:disabled {
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: 600;
+  transition: transform 120ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 120ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 120ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .filter-select:hover {
   background-color: var(--accent-soft);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink-primary);
 }
 
 /* --- Footer (Sumber Data Resmi BPS) --- */
@@ -478,11 +492,17 @@ input:disabled {
   font-size: var(--text-sm);
   font-weight: 700;
   text-decoration: none;
+  transition: transform 120ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 120ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 120ms cubic-bezier(0.2, 0, 0, 1),
+    color 120ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .source-link:hover {
   background-color: var(--accent-primary);
   color: var(--ink-on-accent);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink-primary);
 }
 
 .source-link:hover .source-level {
@@ -493,7 +513,7 @@ input:disabled {
 .source-link:active {
   background-color: var(--accent-primary-dark);
   color: var(--ink-on-accent);
-  box-shadow: none;
+  box-shadow: 0 0 0 var(--ink-primary);
   transform: translate(2px, 2px);
 }
 
@@ -509,6 +529,8 @@ input:disabled {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: 700;
+  transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1),
+    color 120ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 /* ============================================================================
@@ -604,5 +626,93 @@ input:disabled {
   .chart-card,
   .footer-card {
     padding: var(--space-6);
+  }
+}
+
+/* ============================================================================
+   Animations & Tactile Motion (Tim Animasi: Rendi Widya Anggita)
+   - CSS Fade-In bertahap (@keyframes fadeInUp)
+   - Hover lift taktil untuk kartu KPI pada perangkat pointer
+   - Penghormatan penuh terhadap prefers-reduced-motion
+   ============================================================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .header-hero {
+    animation: fadeInUp 380ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+  }
+
+  .kpi-card {
+    animation: fadeInUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .kpi-card:nth-child(1) {
+    animation-delay: 80ms;
+  }
+
+  .kpi-card:nth-child(2) {
+    animation-delay: 150ms;
+  }
+
+  .kpi-card:nth-child(3) {
+    animation-delay: 220ms;
+  }
+
+  .kpi-card:nth-child(4) {
+    animation-delay: 290ms;
+  }
+
+  .chart-card {
+    animation: fadeInUp 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .chart-card:nth-child(1) {
+    animation-delay: 320ms;
+  }
+
+  .chart-card:nth-child(2) {
+    animation-delay: 400ms;
+  }
+
+  .chart-card:nth-child(3) {
+    animation-delay: 480ms;
+  }
+
+  .footer-card {
+    animation: fadeInUp 420ms cubic-bezier(0.22, 1, 0.36, 1) 440ms both;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .kpi-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--ink-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
