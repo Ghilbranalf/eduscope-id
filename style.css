@@ -379,15 +379,33 @@ input:disabled {
   height: 290px;
 }
 
-.chart-box--empty::after {
-  content: "Pilih legenda untuk menampilkan data.";
+.chart-box--empty canvas {
+  visibility: hidden;
+}
+
+.chart-empty {
   position: absolute;
   inset: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.chart-box--empty .chart-empty {
   display: grid;
   place-content: center;
   background: var(--bg-page);
   text-align: center;
+  padding: var(--space-6);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.chart-note:not(:empty) {
+  margin: var(--space-4) 0 0;
+  border-left: 3px solid var(--accent-primary);
+  background-color: var(--accent-soft);
   padding: var(--space-3);
+  font-size: var(--text-sm);
 }
 
 /* --- Filter dan kontrol grafik --- */

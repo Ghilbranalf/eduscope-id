@@ -8,7 +8,7 @@
 ## Isi Dashboard
 - Chart 1: Bar Chart (Stacked) — Perbandingan jumlah sekolah per provinsi berdasarkan jenjang (SD, SMP, SMA, SMK) atau status (Negeri vs Swasta)
 - Chart 2: Doughnut Chart — Proporsi sekolah Negeri vs Swasta serta proporsi berdasarkan jenjang pendidikan
-- Chart 3: Scatter Plot — Hubungan jumlah sekolah dengan jumlah murid atau jumlah guru per provinsi (dikelompokkan per kepulauan)
+- Chart 3: Scatter Plot — Hubungan jumlah sekolah dengan jumlah murid atau guru per provinsi, serta perbandingan rasio murid per sekolah dan murid per guru.
 - Fitur interaktif: Tooltip detail saat hover, Filter Wilayah/Kepulauan, Filter Jenjang (SD/SMP/SMA/SMK), Mode Top 10 / Semua Provinsi, Toggle sumbu Scatter Plot & Doughnut Chart, Toggle dataset lewat klik legend, serta pencarian tabel provinsi
 - Animasi: Animasi entrance Chart.js, Count-up number pada kartu KPI, dan CSS fade-in bertahap (`@keyframes fadeInUp`)
 
@@ -38,9 +38,11 @@ Buka `index.html` langsung di browser (atau pakai Live Server di VS Code)
 
 ## Filter dan interaksi
 
-Filter wilayah dan jenjang memperbarui ringkasan, ketiga grafik dan tabel. Grafik batang awalnya menampilkan 10 provinsi teratas. Pilih **Semua provinsi** untuk melihat seluruh hasil. Diagram donat memakai persentase dari total hasil filter. Perbandingan antarjenjang tersedia saat **Semua jenjang** dipilih.
+Filter wilayah dan jenjang memperbarui ringkasan, ketiga grafik dan tabel. Grafik batang awalnya menampilkan 10 provinsi teratas. Pilih **Semua provinsi** untuk melihat seluruh hasil. Pada diagram donat, kategori yang disembunyikan berwarna abu-abu. Persentase tetap dihitung dari total sekolah sesuai filter. Perbandingan antarjenjang tersedia saat **Semua jenjang** dipilih.
 
-Pada diagram pencar, pilih **Murid** atau **Guru**, lalu arahkan kursor atau ketuk titik untuk memeriksa provinsi. Gunakan tombol legenda untuk mengatur seri yang terlihat pada masing-masing grafik. Pencarian hanya berlaku pada tabel. **Atur ulang** mengembalikan semua pengaturan awal.
+Pada diagram pencar, pilih **Murid**, **Guru**, atau **Rasio**, lalu arahkan kursor atau ketuk titik untuk memeriksa provinsi. Mode **Rasio** menampilkan murid per sekolah pada sumbu X dan murid per guru pada sumbu Y. Provinsi tanpa sekolah atau guru tidak disertakan dalam mode ini. Rasio gabungan dihitung dari total murid dibagi total guru pada provinsi yang terlihat.
+
+Gunakan tombol legenda untuk mengatur seri yang terlihat pada setiap grafik. Saat metrik diagram pencar berubah, pilihan legenda tetap berlaku dan ringkasan di bawah grafik mengikuti titik yang terlihat. Pencarian hanya berlaku pada tabel. **Atur ulang** mengembalikan semua pengaturan awal.
 
 ## Pengujian
 

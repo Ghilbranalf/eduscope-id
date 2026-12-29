@@ -132,6 +132,7 @@
             </div>
             <div class="chart-box" id="boxChart1">
               <canvas id="chart1" role="img" aria-label="Grafik batang jumlah sekolah per provinsi"></canvas>
+              <p class="chart-empty" role="status"></p>
             </div>
             <div class="legend" id="legend1" role="group" aria-label="Legenda grafik batang"></div>
           </article>
@@ -146,24 +147,29 @@
               </div>
             </div>
             <div class="chart-box chart-box--doughnut">
-              <canvas id="chart2" role="img" aria-label="Doughnut chart proporsi sekolah negeri dan swasta"></canvas>
+              <canvas id="chart2" role="img" aria-describedby="catatanDonat" aria-label="Proporsi sekolah"></canvas>
+              <p class="chart-empty" role="status"></p>
             </div>
             <div class="legend" id="legend2" role="group" aria-label="Legenda diagram donat"></div>
+            <p class="chart-note" id="catatanDonat">Persentase mencakup semua sekolah sesuai filter. Kategori yang disembunyikan tetap dihitung dan ditandai abu-abu.</p>
           </article>
 
           <article class="chart-card">
             <div class="chart-head">
               <h3 id="judulChart3">Sekolah dan Murid</h3>
               <p class="chart-sub">Setiap titik mewakili satu provinsi. Arahkan kursor atau ketuk titik untuk melihat rinciannya.</p>
-              <div class="switch" role="group" aria-label="Sumbu vertikal diagram pencar">
+              <div class="switch" role="group" aria-label="Metrik diagram pencar">
                 <label><input type="radio" name="metrik" value="murid" checked /><span>Murid</span></label>
                 <label><input type="radio" name="metrik" value="guru" /><span>Guru</span></label>
+                <label><input type="radio" name="metrik" value="rasio" /><span>Rasio</span></label>
               </div>
             </div>
             <div class="chart-box chart-box--scatter">
-              <canvas id="chart3" role="img" aria-labelledby="judulChart3" aria-describedby="cakupan"></canvas>
+              <canvas id="chart3" role="img" aria-labelledby="judulChart3" aria-describedby="cakupan insightChart3"></canvas>
+              <p class="chart-empty" role="status"></p>
             </div>
             <div class="legend" id="legend3" role="group" aria-label="Legenda diagram pencar"></div>
+            <p class="chart-note" id="insightChart3" role="status"></p>
           </article>
         </div>
       </section>
