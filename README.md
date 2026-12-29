@@ -2,7 +2,7 @@
 
 > Dashboard interaktif yang memvisualisasikan sebaran jumlah sekolah (SD, SMP, SMA, SMK), guru, dan murid di 38 provinsi Indonesia menggunakan data resmi Badan Pusat Statistik (BPS) tahun ajaran 2024/2025.
 
-🌐 Demo: https://eduscope-id.vercel.app *(akan aktif setelah deploy Vercel)*
+🌐 Demo: https://eduscope-id.vercel.app
 📦 Repository: https://github.com/Ghilbranalf/eduscope-id
 
 ## Isi Dashboard
