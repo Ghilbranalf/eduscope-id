@@ -16,7 +16,6 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
-  <!-- Chart.js CDN (siap digunakan oleh tim visualisasi) -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -34,6 +33,7 @@
         <nav class="site-nav" aria-label="Navigasi bagian halaman">
           <a class="nav-link" href="#ringkasan-kpi">Ringkasan</a>
           <a class="nav-link" href="#visualisasi">Visualisasi</a>
+          <a class="nav-link" href="#rincian">Tabel</a>
           <a class="nav-link" href="#sumber-data">Sumber Data</a>
         </nav>
       </div>
@@ -56,6 +56,27 @@
           <span class="section-tag">Sumber: BPS / Dapodik</span>
         </div>
 
+        <div class="filter-bar" role="group" aria-label="Filter seluruh dashboard">
+          <label class="filter-group">
+            <span class="filter-label">Wilayah kepulauan</span>
+            <select class="filter-select" id="filterPulau">
+              <option value="">Semua wilayah</option>
+            </select>
+          </label>
+          <label class="filter-group">
+            <span class="filter-label">Jenjang pendidikan</span>
+            <select class="filter-select" id="filterJenjang">
+              <option value="">Semua jenjang</option>
+            </select>
+          </label>
+          <button class="nav-link" id="resetFilter" type="button">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/>
+            </svg>
+            Atur ulang
+          </button>
+        </div>
+
         <div class="kpi-grid">
           <article class="kpi-card kpi-card--featured">
             <p class="kpi-label">Total Sekolah</p>
@@ -70,7 +91,7 @@
           </article>
 
           <article class="kpi-card">
-            <p class="kpi-label">Total Guru &amp; Kepsek</p>
+            <p class="kpi-label">Total Guru</p>
             <p class="kpi-value" id="kpiTotalGuru">Memuat...</p>
             <p class="kpi-sub" id="kpiSubGuru">Menghitung rasio murid per guru...</p>
           </article>
@@ -83,39 +104,94 @@
         </div>
       </section>
 
-      <!-- TODO (Tim Interaktivitas: Nata): Tambahkan .filter-bar (filter pulau/jenjang) di sini -->
-
       <!-- Visualisasi Chart (Chart 1 & 2: Egi; Chart 3: Nata) -->
       <section id="visualisasi" class="charts-section" aria-labelledby="judul-visualisasi">
         <div class="section-head">
           <h2 id="judul-visualisasi" class="section-heading">Visualisasi Persebaran</h2>
-          <span class="section-tag">38 Provinsi · 4 Jenjang</span>
+          <span class="section-tag" id="cakupan" role="status"></span>
         </div>
 
-        <div class="charts-grid">
-          <!-- chart 1 & 2 -->
+        <p id="grafikGagal" role="alert" hidden>Grafik belum termuat. Periksa koneksi internet dan muat ulang halaman, atau lihat <a href="#rincian">tabel provinsi</a>.</p>
+        <div class="charts-grid" id="grafik">
           <article class="chart-card chart-card--wide">
-            <div class="chart-head">
-              <h3>Jumlah Sekolah per Provinsi</h3>
-              <p class="chart-sub">Menurut jenjang, diurutkan dari total terbanyak. Klik legend untuk menyembunyikan jenjang.</p>
+            <div class="chart-head chart-head--row">
+              <div>
+                <h3>Jumlah Sekolah per Provinsi</h3>
+                <p class="chart-sub">Diurutkan dari jumlah sekolah terbanyak. Pilih legenda untuk menyembunyikan atau menampilkan data.</p>
+              </div>
+              <div class="chart-controls">
+                <select class="filter-select" id="modeBar" aria-label="Kelompok batang">
+                  <option value="jenjang">Per jenjang</option>
+                  <option value="status">Per status</option>
+                </select>
+                <select class="filter-select" id="batasBar" aria-label="Jumlah provinsi pada grafik batang">
+                  <option value="10">Top 10</option>
+                  <option value="semua">Semua provinsi</option>
+                </select>
+              </div>
             </div>
             <div class="chart-box" id="boxChart1">
-              <canvas id="chart1" role="img" aria-label="Bar chart jumlah sekolah SD, SMP, SMA, dan SMK per provinsi"></canvas>
+              <canvas id="chart1" role="img" aria-label="Grafik batang jumlah sekolah per provinsi"></canvas>
             </div>
+            <div class="legend" id="legend1" role="group" aria-label="Legenda grafik batang"></div>
           </article>
 
           <article class="chart-card">
             <div class="chart-head">
-              <h3>Proporsi Sekolah Negeri dan Swasta</h3>
+              <h3>Proporsi Sekolah</h3>
               <p class="chart-sub" id="subChart2"></p>
+              <div class="switch" role="group" aria-label="Kelompok diagram donat">
+                <label><input type="radio" name="proporsi" value="status" checked /><span>Status</span></label>
+                <label><input type="radio" name="proporsi" value="jenjang" /><span>Jenjang</span></label>
+              </div>
             </div>
             <div class="chart-box chart-box--doughnut">
               <canvas id="chart2" role="img" aria-label="Doughnut chart proporsi sekolah negeri dan swasta"></canvas>
             </div>
+            <div class="legend" id="legend2" role="group" aria-label="Legenda diagram donat"></div>
           </article>
 
-          <!-- TODO (Tim Visualisasi: Nata): Tambahkan <article class="chart-card"> untuk Chart 3 (Scatter Plot) dengan .chart-box--scatter di sini -->
+          <article class="chart-card">
+            <div class="chart-head">
+              <h3 id="judulChart3">Sekolah dan Murid</h3>
+              <p class="chart-sub">Setiap titik mewakili satu provinsi. Arahkan kursor atau ketuk titik untuk melihat rinciannya.</p>
+              <div class="switch" role="group" aria-label="Sumbu vertikal diagram pencar">
+                <label><input type="radio" name="metrik" value="murid" checked /><span>Murid</span></label>
+                <label><input type="radio" name="metrik" value="guru" /><span>Guru</span></label>
+              </div>
+            </div>
+            <div class="chart-box chart-box--scatter">
+              <canvas id="chart3" role="img" aria-labelledby="judulChart3" aria-describedby="cakupan"></canvas>
+            </div>
+            <div class="legend" id="legend3" role="group" aria-label="Legenda diagram pencar"></div>
+          </article>
         </div>
+      </section>
+
+      <section id="rincian" class="chart-card" aria-labelledby="judul-rincian">
+        <div class="chart-head chart-head--row">
+          <div>
+            <h2 id="judul-rincian">Rincian per Provinsi</h2>
+            <p class="chart-sub" id="hasilCari" role="status"></p>
+          </div>
+          <input type="search" id="cariProvinsi" class="filter-select" placeholder="Cari provinsi…" aria-label="Cari provinsi dalam tabel" />
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Data provinsi, geser untuk melihat seluruh kolom">
+          <table aria-labelledby="judul-rincian">
+            <thead>
+              <tr>
+                <th scope="col">Provinsi</th>
+                <th scope="col">Sekolah</th>
+                <th scope="col">Negeri</th>
+                <th scope="col">Swasta</th>
+                <th scope="col">Murid</th>
+                <th scope="col">Guru</th>
+              </tr>
+            </thead>
+            <tbody id="dataProvinsi"></tbody>
+          </table>
+        </div>
+        <p id="hasilKosong" hidden>Provinsi tidak ditemukan. Coba nama lain atau ubah filter wilayah.</p>
       </section>
     </div>
   </main>

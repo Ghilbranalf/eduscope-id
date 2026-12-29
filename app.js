@@ -740,27 +740,29 @@ const dataSekolah = [
 console.log(`Dataset BPS 2024/2025 termuat: ${dataSekolah.length} provinsi`);
 // === AUTO-GENERATED DATA END ===
 
-// ============================================================================
-// BAGIAN CHART & INTERAKTIVITAS (UNTUK DIISI OLEH TIM VISUALISASI: EGI & NATA)
-// Kode di bawah penanda AUTO-GENERATED DATA END aman dan TIDAK akan tertimpa
-// saat data_pipeline_bps.ipynb dijalankan ulang.
-//
-// Contoh akses data:
-//   const labels = dataSekolah.map(d => d.wilayah);
-//   const dataSD = dataSekolah.map(d => d.sd);
-//   const totalNegeri = dataSekolah.reduce((sum, d) => sum + d.negeri, 0);
-//   const scatterPoints = dataSekolah.map(d => ({ x: d.totalSekolah, y: d.murid, wilayah: d.wilayah }));
-// ============================================================================
-
-// TODO (Chart 1 - Bar Chart): Perbandingan jumlah sekolah per provinsi (sd, smp, sma, smk)
-
-// TODO (Chart 2 - Pie/Doughnut Chart): Proporsi sekolah Negeri vs Swasta (negeri, swasta)
 // ---------- Pengaturan bersama ----------
+const byId = (id) => document.getElementById(id);
+const filterPulau = byId("filterPulau");
+const filterJenjang = byId("filterJenjang");
+const pencarian = byId("cariProvinsi");
+const pilihan = (nama) => document.querySelector(`input[name="${nama}"]:checked`).value;
+const namaKategori = (k) => JENJANG.includes(k) ? k.toUpperCase() : k[0].toUpperCase() + k.slice(1);
+const JENJANG = ["sd", "smp", "sma", "smk"];
+const STATUS = ["negeri", "swasta"];
+const PULAU = [...new Set(dataSekolah.map((d) => d.pulau))];
+const WARNA_PULAU = {
+  "Sumatera": "#0d8278",
+  "Jawa": "#0e4ce3",
+  "Bali & Nusa Tenggara": "#be185d",
+  "Kalimantan": "#ca550b",
+  "Sulawesi": "#7c3aed",
+  "Maluku & Papua": "#605121",
+};
 const WARNA = {
-  sd: "#1d4ed8",
-  smp: "#f97316",
+  sd: "#0e4ce3",
+  smp: "#ea580c",
   sma: "#0d9488",
-  smk: "#f59e0b",
+  smk: "#be185d",
   negeri: "#7c3aed",
   swasta: "#db2777",
   teks: "#475569",
@@ -768,26 +770,27 @@ const WARNA = {
   kartu: "#ffffff",
   tooltip: "#0f172a",
 };
-const JENJANG = ["sd", "smp", "sma", "smk"];
-
-Chart.defaults.color = WARNA.teks;
-Chart.defaults.font.family =
-  'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-Chart.defaults.plugins.tooltip.backgroundColor = WARNA.tooltip;
 
 // Konfigurasi animasi entrance Chart.js (Tim Animasi: Rendi)
 const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-Chart.defaults.animation = prefersReducedMotion()
-  ? false
-  : {
-      duration: 900,
-      easing: "easeOutQuart",
-    };
-Chart.defaults.transitions.active.animation.duration = prefersReducedMotion()
-  ? 0
-  : 180;
+if (window.Chart) {
+  Chart.defaults.color = WARNA.teks;
+  Chart.defaults.font.family = 'system-ui, "Segoe UI", sans-serif';
+  Chart.defaults.plugins.tooltip.backgroundColor = WARNA.tooltip;
+  Chart.defaults.plugins.legend.display = false;
+  if (prefersReducedMotion()) {
+    Chart.defaults.animation = false;
+  } else {
+    Chart.defaults.animation.duration = 700;
+    Chart.defaults.animation.easing = "easeOutQuart";
+  }
+  Chart.defaults.transitions.active.animation.duration = prefersReducedMotion() ? 0 : 180;
+} else {
+  byId("grafik").hidden = true;
+  byId("grafikGagal").hidden = false;
+}
 
 const formatAngka = (n) => n.toLocaleString("id-ID");
 const formatPersen = (n, total) =>
@@ -796,23 +799,55 @@ const formatPersen = (n, total) =>
     maximumFractionDigits: 1,
   }) + "%";
 
+// Legenda HTML tetap dapat dioperasikan dengan Tab, Enter, dan sentuhan.
+function buatLegenda(chart, id, label) {
+  const donat = chart.config.type === "doughnut";
+  const tombol = label.map((nama, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = nama;
+    btn.setAttribute("aria-pressed", "true");
+    btn.setAttribute("aria-controls", chart.canvas.id);
+    const warna = donat
+      ? chart.data.datasets[0].backgroundColor[i]
+      : chart.data.datasets[i].backgroundColor;
+    btn.style.setProperty("--series-color", warna);
+    btn.addEventListener("click", () => {
+      if (donat) chart.toggleDataVisibility(i);
+      else chart.setDatasetVisibility(i, !chart.isDatasetVisible(i));
+      const tampil = donat ? chart.getDataVisibility(i) : chart.isDatasetVisible(i);
+      btn.setAttribute("aria-pressed", String(tampil));
+      const kosong = tombol.every((b) => b.getAttribute("aria-pressed") === "false");
+      chart.canvas.parentElement.classList.toggle("chart-box--empty", kosong);
+      chart.update();
+    });
+    return btn;
+  });
+  chart.canvas.parentElement.classList.remove("chart-box--empty");
+  byId(id).replaceChildren(...tombol);
+}
+
 // ---------- Chart 1: jumlah sekolah per provinsi ----------
 let chart1 = null;
 
-function initChart1(data = dataSekolah) {
-  const urut = [...data].sort((a, b) => b.totalSekolah - a.totalSekolah);
+function initChart1(data) {
+  const urut = byId("batasBar").value === "10" ? data.slice(0, 10) : data;
+  const jenjang = filterJenjang.value ? [filterJenjang.value] : JENJANG;
+  const kategori = byId("modeBar").value === "status" ? STATUS : jenjang;
+  byId("chart1").setAttribute("aria-label",
+    `Jumlah sekolah menurut ${byId("modeBar").value} di ${urut.length} provinsi`);
 
   // Tinggi mengikuti jumlah provinsi agar semua label tetap terbaca
   document.getElementById("boxChart1").style.height =
-    `${urut.length * 26 + 110}px`;
+    `${urut.length * 30 + 78}px`;
 
   if (chart1) chart1.destroy();
   chart1 = new Chart(document.getElementById("chart1"), {
     type: "bar",
     data: {
       labels: urut.map((d) => d.wilayah),
-      datasets: JENJANG.map((j) => ({
-        label: j.toUpperCase(),
+      datasets: kategori.map((j) => ({
+        label: namaKategori(j),
         data: urut.map((d) => d[j]),
         backgroundColor: WARNA[j],
         maxBarThickness: 24,
@@ -827,7 +862,7 @@ function initChart1(data = dataSekolah) {
         x: {
           stacked: true,
           grid: { color: WARNA.garis },
-          ticks: { callback: (v) => formatAngka(v) },
+          ticks: { callback: (v) => formatAngka(v), maxRotation: 0 },
           title: { display: true, text: "Jumlah sekolah" },
         },
         y: {
@@ -836,13 +871,14 @@ function initChart1(data = dataSekolah) {
           ticks: {
             autoSkip: false,
             callback(v) {
-              return this.getLabelForValue(v).replace("Kepulauan", "Kep.");
+              const nama = this.getLabelForValue(v).replace("Kepulauan", "Kep.");
+              return this.chart.width < 420 && nama.length > 16
+                ? nama.replace(/ (?!.* )/, "|").split("|") : nama;
             },
           },
         },
       },
       plugins: {
-        legend: { position: "top", labels: { boxWidth: 14 } },
         tooltip: {
           callbacks: {
             label: (c) =>
@@ -854,30 +890,32 @@ function initChart1(data = dataSekolah) {
       },
     },
   });
-  return chart1;
+  buatLegenda(chart1, "legend1", kategori.map(namaKategori));
 }
 
-// ---------- Chart 2: proporsi negeri dan swasta ----------
+// ---------- Chart 2: proporsi sekolah berdasarkan status atau jenjang ----------
 let chart2 = null;
 
-function initChart2(data = dataSekolah) {
-  const negeri = data.reduce((t, d) => t + d.negeri, 0);
-  const swasta = data.reduce((t, d) => t + d.swasta, 0);
-  const total = negeri + swasta;
-
-  document.getElementById("subChart2").textContent =
-    `Negeri ${formatPersen(negeri, total)} dan swasta ${formatPersen(swasta, total)} ` +
-    `dari ${formatAngka(total)} sekolah`;
+function initChart2(data) {
+  const kategori = pilihan("proporsi") === "status" ? STATUS : JENJANG;
+  const nilai = kategori.map((k) => data.reduce((t, d) => t + d[k], 0));
+  const total = nilai.reduce((a, b) => a + b, 0);
+  const label = kategori.map(namaKategori);
+  const persen = nilai.map((n, i) => `${label[i]} ${formatPersen(n, total)}`);
+  byId("subChart2").textContent = `Persentase dari ${formatAngka(total)} sekolah. ` +
+    (filterJenjang.value ? "Pilih semua jenjang untuk membandingkan jenjang." :
+      "Pilih status atau jenjang untuk melihat pembagiannya.");
+  byId("chart2").setAttribute("aria-label", persen.join(", "));
 
   if (chart2) chart2.destroy();
   chart2 = new Chart(document.getElementById("chart2"), {
     type: "doughnut",
     data: {
-      labels: ["Negeri", "Swasta"],
+      labels: label,
       datasets: [
         {
-          data: [negeri, swasta],
-          backgroundColor: [WARNA.negeri, WARNA.swasta],
+          data: nilai,
+          backgroundColor: kategori.map((k) => WARNA[k]),
           borderColor: WARNA.kartu,
           borderWidth: 2,
         },
@@ -888,7 +926,6 @@ function initChart2(data = dataSekolah) {
       maintainAspectRatio: false,
       cutout: "60%",
       plugins: {
-        legend: { position: "bottom", labels: { boxWidth: 14 } },
         tooltip: {
           callbacks: {
             label: (c) =>
@@ -898,12 +935,80 @@ function initChart2(data = dataSekolah) {
       },
     },
   });
-  return chart2;
+  buatLegenda(chart2, "legend2", persen);
 }
 
-initChart1();
-initChart2();
-// TODO (Chart 3 - Scatter Plot): Hubungan jumlah sekolah (totalSekolah) vs murid/guru (murid, guru)
+// ---------- Chart 3: setiap titik adalah satu provinsi ----------
+let chart3 = null;
+const angkaRingkas = new Intl.NumberFormat("id-ID", {
+  notation: "compact", maximumFractionDigits: 1,
+});
+
+function initChart3(data) {
+  const metrik = pilihan("metrik");
+  const kelompok = PULAU.filter((pulau) => data.some((d) => d.pulau === pulau));
+  const datasets = kelompok.map((pulau) => ({
+    label: pulau,
+    backgroundColor: WARNA_PULAU[pulau],
+    borderColor: WARNA.kartu,
+    borderWidth: 1.5,
+    pointRadius: 6,
+    pointHoverRadius: 8,
+    pointHitRadius: 8,
+    data: data.filter((d) => d.pulau === pulau).map((d) => ({
+      x: d.totalSekolah, y: d[metrik], provinsi: d,
+    })),
+  }));
+  const sumbu = (judul) => ({
+    beginAtZero: true,
+    grace: "5%",
+    title: { display: true, text: judul },
+    grid: { color: WARNA.garis },
+    ticks: { callback: (v) => angkaRingkas.format(v), maxTicksLimit: 6, maxRotation: 0 },
+  });
+  byId("judulChart3").textContent = `Sekolah dan ${namaKategori(metrik)}`;
+  if (chart3) chart3.destroy();
+  chart3 = new Chart(byId("chart3"), {
+    type: "scatter",
+    data: { datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "nearest", intersect: true },
+      scales: { x: sumbu("Jumlah sekolah"), y: sumbu(`Jumlah ${metrik}`) },
+      plugins: {
+        tooltip: {
+          displayColors: false,
+          callbacks: {
+            title: ([item]) => item.raw.provinsi.wilayah,
+            label: ({ raw }) => {
+              const unit = pilihan("metrik");
+              return [
+                `${formatAngka(raw.x)} sekolah`,
+                `${formatAngka(raw.y)} ${unit}`,
+                `${formatAngka(Math.round(raw.y / raw.x))} ${unit} per sekolah`,
+              ];
+            },
+          },
+        },
+      },
+    },
+  });
+  buatLegenda(chart3, "legend3", kelompok);
+}
+
+// Ganti sumbu tanpa mengubah kelompok yang disembunyikan dari legenda.
+function ubahMetrik() {
+  const metrik = pilihan("metrik");
+  byId("judulChart3").textContent = `Sekolah dan ${namaKategori(metrik)}`;
+  chart3.options.scales.y.title.text = `Jumlah ${metrik}`;
+  for (const dataset of chart3.data.datasets) {
+    for (const titik of dataset.data) {
+      titik.y = titik.provinsi[metrik];
+    }
+  }
+  chart3.update();
+}
 
 // ---------- KPI Ringkasan & Animasi Count-Up (Tim UI/Animasi: Rendi) ----------
 function animateCount(
@@ -1012,7 +1117,8 @@ function updateKPI(data = dataSekolah) {
 
   animateCount(elTotalMurid, totalMurid, { duration: 2400, delay: 150 });
   if (elSubMurid) {
-    elSubMurid.textContent = "Jenjang SD, SMP, SMA, dan SMK";
+    elSubMurid.textContent = filterJenjang.value
+      ? `Jenjang ${namaKategori(filterJenjang.value)}` : "Jenjang SD, SMP, SMA, dan SMK";
   }
 
   animateCount(elTotalGuru, totalGuru, { duration: 2200, delay: 220 });
@@ -1034,4 +1140,71 @@ function updateKPI(data = dataSekolah) {
   }
 }
 
-updateKPI();
+// ---------- Filter bersama dan tabel provinsi ----------
+let dataAktif = [];
+
+function tampilkanTabel() {
+  const kata = pencarian.value.trim().toLowerCase();
+  const hasil = dataAktif.filter((d) => d.wilayah.toLowerCase().includes(kata));
+  byId("hasilCari").textContent = `${hasil.length} dari ${dataAktif.length} provinsi · ` +
+    (filterJenjang.value.toUpperCase() || "Semua jenjang");
+  byId("hasilKosong").hidden = hasil.length > 0;
+  byId("dataProvinsi").replaceChildren(...hasil.map((d) => {
+    const baris = document.createElement("tr");
+    const nama = document.createElement("th");
+    nama.scope = "row";
+    nama.textContent = d.wilayah;
+    baris.append(nama);
+    for (const k of ["totalSekolah", "negeri", "swasta", "murid", "guru"]) {
+      baris.insertCell().textContent = formatAngka(d[k]);
+    }
+    return baris;
+  }));
+  document.querySelector(".table-scroll").scrollTop = 0;
+}
+
+function perbaruiDashboard() {
+  const pulau = filterPulau.value;
+  const jenjang = filterJenjang.value;
+  dataAktif = dataSekolah
+    .filter((d) => !pulau || d.pulau === pulau)
+    .map((d) => jenjang ? { ...d, ...d.detail[jenjang], totalSekolah: d[jenjang] } : d)
+    .sort((a, b) => b.totalSekolah - a.totalSekolah);
+
+  byId("judul-kpi").textContent = `Ringkasan ${pulau || "Nasional"}` +
+    (jenjang ? ` · ${jenjang.toUpperCase()}` : "");
+  byId("cakupan").textContent =
+    `${dataAktif.length} Provinsi · ${jenjang.toUpperCase() || "4 Jenjang"}`;
+  updateKPI(dataAktif);
+  tampilkanTabel();
+  if (!window.Chart) return;
+
+  const opsiJenjang = document.querySelector('input[name="proporsi"][value="jenjang"]');
+  opsiJenjang.disabled = Boolean(jenjang);
+  if (jenjang) document.querySelector('input[name="proporsi"][value="status"]').checked = true;
+  initChart1(dataAktif);
+  initChart2(dataAktif);
+  initChart3(dataAktif);
+}
+
+for (const pulau of PULAU) filterPulau.add(new Option(pulau, pulau));
+for (const j of JENJANG) filterJenjang.add(new Option(namaKategori(j), j));
+filterPulau.addEventListener("change", perbaruiDashboard);
+filterJenjang.addEventListener("change", perbaruiDashboard);
+byId("modeBar").addEventListener("change", () => initChart1(dataAktif));
+byId("batasBar").addEventListener("change", () => initChart1(dataAktif));
+document.querySelectorAll('input[name="proporsi"]').forEach((input) =>
+  input.addEventListener("change", () => initChart2(dataAktif)));
+document.querySelectorAll('input[name="metrik"]').forEach((input) =>
+  input.addEventListener("change", ubahMetrik));
+pencarian.addEventListener("input", tampilkanTabel);
+byId("resetFilter").addEventListener("click", () => {
+  filterPulau.value = filterJenjang.value = pencarian.value = "";
+  byId("modeBar").value = "jenjang";
+  byId("batasBar").value = "10";
+  document.querySelectorAll(".switch input").forEach((input) => {
+    input.checked = input.defaultChecked;
+  });
+  perbaruiDashboard();
+});
+perbaruiDashboard();

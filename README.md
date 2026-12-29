@@ -32,6 +32,16 @@ Buka `index.html` langsung di browser (atau pakai Live Server di VS Code)
 ## Anggota
 - Ghilbran Alfaries Pryma (2311102267)
 - Rendi Widya Anggita (2311102278)
-- Egi (NIM)
-- Nata (NIM)
-- Fadhel (NIM)
+- Egi Umar Ferdhika (2311102277)
+- Natasya Intan Sukma Jiwanti (2311102279)
+- Fadhel Yussie Ramadhan (2311102322)
+
+## Filter dan interaksi
+
+Filter wilayah dan jenjang memperbarui ringkasan, ketiga grafik dan tabel. Grafik batang awalnya menampilkan 10 provinsi teratas. Pilih **Semua provinsi** untuk melihat seluruh hasil. Diagram donat memakai persentase dari total hasil filter. Perbandingan antarjenjang tersedia saat **Semua jenjang** dipilih.
+
+Pada diagram pencar, pilih **Murid** atau **Guru**, lalu arahkan kursor atau ketuk titik untuk memeriksa provinsi. Gunakan tombol legenda untuk mengatur seri yang terlihat pada masing-masing grafik. Pencarian hanya berlaku pada tabel. **Atur ulang** mengembalikan semua pengaturan awal.
+
+## Pengujian
+
+Uji data dengan `python qa/data.py` menggunakan Python 3.10 atau lebih baru. Untuk uji browser, gunakan Chrome dan Node.js dengan `npm install --no-save --package-lock=false playwright-core@1.55.0`, lalu jalankan `node qa/dashboard.cjs`. Dashboard memakai Chart.js dan font dari CDN sehingga memerlukan koneksi internet untuk tampilan lengkap.
