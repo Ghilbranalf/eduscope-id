@@ -1,0 +1,22 @@
+{
+  "name": "eduscope-id",
+  "version": "1.0.0",
+  "description": "> Dashboard interaktif yang memvisualisasikan sebaran jumlah sekolah (SD, SMP, SMA, SMK), guru, dan murid di 38 provinsi Indonesia menggunakan data resmi Badan Pusat Statistik (BPS) tahun ajaran 2024/2025.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ghilbranalf/eduscope-id.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Ghilbranalf/eduscope-id/issues"
+  },
+  "homepage": "https://github.com/Ghilbranalf/eduscope-id#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
